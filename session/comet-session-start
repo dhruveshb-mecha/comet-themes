@@ -1,0 +1,22 @@
+#!/bin/sh
+# greetd initial_session command. Picks the desktop session to start:
+#   one-shot override : ~/.config/comet-session          (removed after use)
+#   boot default      : ~/.config/comet-session-default  (hyprland | mechanix; missing = hyprland)
+# If Hyprland exits or fails to start, the session falls back to Mechanix.
+cfg="$HOME/.config"
+choice=$(cat "$cfg/comet-session" 2>/dev/null); rm -f "$cfg/comet-session"
+[ -n "$choice" ] || choice=$(cat "$cfg/comet-session-default" 2>/dev/null)
+[ -n "$choice" ] || choice=hyprland
+
+if [ "$choice" = hyprland ] && command -v Hyprland >/dev/null 2>&1; then
+  systemctl --user stop mechanix-session.target mechanix-compositor.service 2>/dev/null
+  systemctl --user reset-failed 2>/dev/null
+  export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=Hyprland DESKTOP_SESSION=hyprland
+  # Linear render targets are required by the etnaviv driver for scanout.
+  export ETNA_MESA_DEBUG=linear_pe
+  # DRM card numbers change between boots; pin the DSI display controller by its stable path.
+  export AQ_DRM_DEVICES=/dev/dri/by-path/platform-32e80000.display-controller-card
+  Hyprland > /tmp/hyprland-session.log 2>&1
+  systemctl --user stop hyprland-session.target 2>/dev/null
+fi
+exec /usr/bin/mechanix-session

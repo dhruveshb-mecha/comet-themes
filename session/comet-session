@@ -1,0 +1,16 @@
+#!/bin/sh
+# comet-session hyprland | mechanix          switch the screen now (one time)
+# comet-session default hyprland | mechanix  choose what starts on boot
+# comet-session status                       show the boot default
+cfg="$HOME/.config"
+restart() { sudo sh -c "rm -f /run/greetd.run; systemctl restart greetd"; }
+case "$1" in
+  hyprland|mechanix) echo "$1" > "$cfg/comet-session"; restart ;;
+  default)
+    case "$2" in
+      hyprland|mechanix) echo "$2" > "$cfg/comet-session-default"; echo "boot default: $2" ;;
+      *) echo "usage: $0 default hyprland|mechanix"; exit 1 ;;
+    esac ;;
+  status) echo "boot default: $(cat "$cfg/comet-session-default" 2>/dev/null || echo hyprland)" ;;
+  *) sed -n 2,4p "$0"; exit 1 ;;
+esac
