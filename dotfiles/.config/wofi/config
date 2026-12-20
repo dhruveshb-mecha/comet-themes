@@ -1,0 +1,12 @@
+width=100%
+height=55%
+location=bottom_left
+prompt=SELECT PROTOCOL
+insensitive=true
+allow_images=true
+image_size=40
+columns=2
+hide_scroll=true
+no_actions=true
+term=foot
+single_click=true
