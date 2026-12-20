@@ -1,0 +1,17 @@
+{
+  "logo": { "source": "~/.config/fastfetch/arc.txt", "type": "file", "position": "top", "color": { "1": "red", "2": "yellow", "3": "cyan" }, "padding": { "top": 0, "left": 14 } },
+  "display": { "separator": "  ", "color": { "keys": "yellow", "title": "red" } },
+  "modules": [
+    { "type": "custom", "format": "\u001b[1;31mARC REACTOR \u001b[1;33mONLINE" },
+    { "type": "custom", "format": "\u001b[36m── all systems nominal ──" },
+    "break",
+    { "type": "os", "key": "OS  ", "format": "{name} {version-id} {arch}" },
+    { "type": "kernel", "key": "KRN ", "format": "{release}" },
+    { "type": "wm", "key": "WM  " },
+    { "type": "cpu", "key": "CPU " },
+    { "type": "gpu", "key": "GPU " },
+    { "type": "memory", "key": "MEM " },
+    { "type": "battery", "key": "PWR " },
+    { "type": "uptime", "key": "UP  " }
+  ]
+}
