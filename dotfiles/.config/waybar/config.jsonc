@@ -1,0 +1,27 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 48,
+  "spacing": 6,
+  "modules-left": ["custom/launcher", "hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "battery", "custom/osk", "custom/close"],
+
+  "custom/launcher": { "format": "", "tooltip": false, "on-click": "~/.config/hypr/bin/launcher.sh" },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "default": "◆" },
+    "persistent-workspaces": { "*": 3 },
+    "on-click": "activate"
+  },
+  "clock": { "format": "{:%H:%M}", "tooltip": false },
+  "cpu":    { "format": " {usage}%", "interval": 3 },
+  "memory": { "format": " {percentage}%", "interval": 5 },
+  "battery": {
+    "format": "{icon} {capacity}%", "format-charging": " {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "states": { "warning": 25, "critical": 12 }
+  },
+  "custom/osk":   { "format": "", "tooltip": false, "on-click": "~/.config/hypr/bin/osk.sh toggle" },
+  "custom/close": { "format": "", "tooltip": false, "on-click": "hyprctl dispatch 'hl.dsp.window.close()'" }
+}
